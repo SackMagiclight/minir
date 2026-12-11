@@ -27,8 +27,8 @@ export default ({ eventList }: { eventList: IMinIRUserEventEntity[] }) => {
 
     const getTableData = async () => {
         const result = await Promise.allSettled([
-            fetch(`https://stellabms.xyz/sl/score.json`),
-            fetch(`https://stellabms.xyz/st/score.json`),
+            fetch(`https://stella-score-proxy.sack-magiclight.workers.dev/sl/score.json`),
+            fetch(`https://stella-score-proxy.sack-magiclight.workers.dev/st/score.json`),
             fetch(`https://raw.githubusercontent.com/MiraiScarlet/MiraiScarlet.github.io/refs/heads/main/bms/table/overjoy/data_overjoy.json`),
             fetch(`https://raw.githubusercontent.com/MiraiScarlet/MiraiScarlet.github.io/refs/heads/main/bms/table/genocide_insane/data_insane.json`),
             fetch(`https://raw.githubusercontent.com/MiraiScarlet/MiraiScarlet.github.io/refs/heads/main/bms/table/genocide_normal/data_normal.json`),
@@ -38,12 +38,12 @@ export default ({ eventList }: { eventList: IMinIRUserEventEntity[] }) => {
             {
                 tableName: 'Sattelite',
                 prefix: 'sl',
-                data: result[0].status === 'fulfilled' ? await result[0].value.json() : []
+                data: result[0].status === 'fulfilled' && result[0].value.ok ? await result[0].value.json() : []
             },
             {
                 tableName: 'Stella',
                 prefix: 'st',
-                data: result[1].status === 'fulfilled' ? await result[1].value.json() : []
+                data: result[1].status === 'fulfilled' && result[1].value.ok ? await result[1].value.json() : []
             },
             {
                 tableName: 'Overjoy',
