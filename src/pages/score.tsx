@@ -11,8 +11,9 @@ import {
     SimpleGrid,
     Heading,
     Badge,
+    Link,
 } from '@chakra-ui/react'
-import { useParams } from 'react-router-dom'
+import { Link as ReactLink, useParams } from 'react-router-dom'
 import { useMemo } from 'react'
 import { DefaultLayout } from '~/layout/Default'
 import { FaFacebook, FaLine, FaTwitter } from 'react-icons/fa'
@@ -188,7 +189,16 @@ export default () => {
                         <Tbody>
                             <Tr>
                                 <Td>TITLE</Td>
-                                <Td>{data?.songData?.title}</Td>
+                                <Td>
+                                    {urlParams.songhash && urlParams.lnmode && (
+                                        <Link
+                                            as={ReactLink}
+                                            to={`/viewer/song/${urlParams.songhash}/${urlParams.lnmode}`}
+                                            textDecoration="underline">
+                                            {data?.songData?.title || 'Song page'}
+                                        </Link>
+                                    )}
+                                </Td>
                             </Tr>
                             <Tr>
                                 <Td>USER NAME</Td>
